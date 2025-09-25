@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package example;
+
+// 定义一个用户信息消息
+message UserResponse {
+    string id = 1;
+    string name = 2;
+    string email = 3;
+}
+
+// 定义一个服务
+service UserService {
+    // 获取用户信息的方法
+    rpc GetUser (UserRequest) returns (UserResponse) {}
+}
+
+// 定义请求消息
+message UserRequest {
+    string id = 1;
+}
